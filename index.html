@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pethold vs Orcstorm</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="hero-panel panel">
+        <div>
+          <p class="eyebrow">Village builder + auto battle prototype</p>
+          <h1>Pethold vs Orcstorm</h1>
+          <p class="hero-copy">
+            Build the animal village, gather gold, and send dogs, cats,
+            turtles, and bears against the orc camps. The game is inspired by
+            the energy of old Pets vs Orcs, rebuilt here as an original,
+            browser-playable prototype.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="raidButton" class="primary-btn">Start Raid</button>
+          <button id="resetButton" class="ghost-btn">Reset Progress</button>
+        </div>
+      </header>
+
+      <section class="status-strip">
+        <article class="stat-card">
+          <span class="stat-label">Gold</span>
+          <strong id="goldValue">0</strong>
+          <small id="incomeValue">+0 / sec</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Territory</span>
+          <strong id="territoryValue">0</strong>
+          <small id="plotsValue">0 plots</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Rescued Cubs</span>
+          <strong id="rescuedValue">0</strong>
+          <small id="progressValue">0 camps cleared</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Frontline</span>
+          <strong id="waveValue">Preparing</strong>
+          <small id="energyValue">Command 0 / 0</small>
+        </article>
+      </section>
+
+      <main class="game-grid">
+        <section class="panel village-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Economy</p>
+              <h2>Animal Village</h2>
+            </div>
+            <p id="villageHint" class="panel-note">
+              Choose a building and click an empty plot.
+            </p>
+          </div>
+
+          <div id="buildMenu" class="build-menu"></div>
+          <div id="plotGrid" class="plot-grid"></div>
+          <section id="buildingDetails" class="detail-card"></section>
+        </section>
+
+        <section class="panel battle-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Combat</p>
+              <h2>Raid the Orc Camps</h2>
+            </div>
+            <p id="raidHint" class="panel-note">
+              Pick a camp, then send pets to the right lane.
+            </p>
+          </div>
+
+          <div id="stageList" class="stage-list"></div>
+          <div class="canvas-shell">
+            <canvas
+              id="battlefield"
+              width="960"
+              height="480"
+              aria-label="Battle arena"
+            ></canvas>
+          </div>
+
+          <div class="battle-controls">
+            <div>
+              <p class="control-label">Selected Lane</p>
+              <div id="lanePicker" class="lane-picker"></div>
+            </div>
+            <div>
+              <p class="control-label">Available Pets</p>
+              <div id="unitBar" class="unit-bar"></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel side-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Campaign</p>
+              <h2>Objectives and Log</h2>
+            </div>
+          </div>
+
+          <section id="objectiveCard" class="objective-card"></section>
+          <section id="unitRoster" class="roster-card"></section>
+          <section class="log-card">
+            <div class="log-head">
+              <h3>Events</h3>
+            </div>
+            <div id="eventLog" class="event-log"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="game.js" defer></script>
+  </body>
+</html>
